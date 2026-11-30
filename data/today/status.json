@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-29",
-  "bank_left": 28,
-  "streak": 146,
+  "date": "2026-11-30",
+  "bank_left": 27,
+  "streak": 147,
   "light_mode": false,
-  "post": null,
+  "post": "Day 93",
   "tasks": [
     "Job: 30 fresh matches \u2014 top: Roku \u00b7 Senior Product Manager, Advertising \u2013 Exchange Optimization \u2192 apply tonight. Full list: https://shubham-safaya.github.io/job-search-dashboard/",
-    "EB1A: Submit the newest Medium draft to one publication (Better Programming/UX Collective-style targets list in eb1a/evidence-tracker.md)",
-    "Build: Trim one stale item from mission-control dashboard"
+    "EB1A: Log this month's Topmate mentorship sessions (count + topics) into the judging evidence log",
+    "Build: Check live/ healthcheck issues (should be zero): https://github.com/Shubham-Safaya/live/issues"
   ]
 }
