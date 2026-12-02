@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-30",
-  "bank_left": 27,
-  "streak": 147,
+  "date": "2026-12-02",
+  "bank_left": 26,
+  "streak": 1,
   "light_mode": false,
-  "post": "Day 93",
+  "post": "Day 94",
   "tasks": [
     "Job: 30 fresh matches \u2014 top: Roku \u00b7 Senior Product Manager, Advertising \u2013 Exchange Optimization \u2192 apply tonight. Full list: https://shubham-safaya.github.io/job-search-dashboard/",
     "EB1A: Log this month's Topmate mentorship sessions (count + topics) into the judging evidence log",
-    "Build: Check live/ healthcheck issues (should be zero): https://github.com/Shubham-Safaya/live/issues"
+    "Build: Reply to one EvenOut/Checkpoint user piece of feedback (or share one link)"
   ]
 }
