@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-03",
-  "bank_left": 26,
-  "streak": 2,
+  "date": "2026-12-04",
+  "bank_left": 25,
+  "streak": 3,
   "light_mode": false,
-  "post": null,
+  "post": "Day 95",
   "tasks": [
     "Job: 30 fresh matches \u2014 top: The Trade Desk \u00b7 Staff Product Manager, Incrementality & Experimentation \u2192 apply tonight. Full list: https://shubham-safaya.github.io/job-search-dashboard/",
     "EB1A: Log this month's Topmate mentorship sessions (count + topics) into the judging evidence log",
-    "Build: Review the portfolio stats strip renders today's date"
+    "Build: Trim one stale item from mission-control dashboard"
   ]
 }
