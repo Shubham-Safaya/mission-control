@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-10",
-  "bank_left": 23,
-  "streak": 9,
+  "date": "2026-12-11",
+  "bank_left": 22,
+  "streak": 10,
   "light_mode": false,
-  "post": null,
+  "post": "Day 98",
   "tasks": [
     "Job: 30 fresh matches \u2014 top: Roku \u00b7 Senior Product Manager, Advertising \u2013 Exchange Optimization \u2192 apply tonight. Full list: https://shubham-safaya.github.io/job-search-dashboard/",
     "EB1A: Update mission-control/eb1a/evidence-tracker.md \u2014 one row per new artifact this month",
-    "Build: Check live/ healthcheck issues (should be zero): https://github.com/Shubham-Safaya/live/issues"
+    "Build: Skim yesterday's daily-engineering-log auto-entry; add one Notes line"
   ]
 }
