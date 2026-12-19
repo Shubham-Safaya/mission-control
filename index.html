@@ -77,46 +77,15 @@ footer{margin-top:40px;font-family:var(--mono);font-size:10px;color:var(--dim);l
 <div class="wrap">
   <span class="kicker">Mission Control</span>
   <h1>What do I do <em>next?</em></h1>
-  <p class="sub">A standing advisor across every track that matters: the path to a top AI PM role, the LinkedIn build to 20K, the EB1A case, the open-source body of work, learning, and health. The roadmap below always works. The coach chat thinks with you — it runs on your own Claude key, in your browser.</p>
-
-  <div class="tabs">
-    <button class="tab on" data-p="road">Roadmap</button>
-    <button class="tab" data-p="coach">Coach chat</button>
-  </div>
+  <p class="sub">A standing advisor across every track that matters: the path to a top AI PM role, the LinkedIn build to 20K, the EB1A case, the open-source body of work, learning, and health.</p>
 
   <!-- ROADMAP -->
   <section class="panel on" id="road">
-    <div class="banner">Each track shows the <b>one thing to do now</b> and the next few steps. Edit the data block at the bottom of this file to keep it current, or ask the coach to re-prioritize.</div>
+    <div class="banner">Each track shows the <b>one thing to do now</b> and the next few steps. Edit the data block at the bottom of this file to keep it current.</div>
     <div class="tracks" id="tracks"></div>
   </section>
 
-  <!-- COACH -->
-  <section class="panel" id="coach">
-    <div class="chat-wrap">
-      <div class="chat-head">
-        <span class="t">Your AI PM coach</span>
-        <span style="display:flex;gap:8px;align-items:center">
-          <select id="model" title="Model">
-            <option value="claude-opus-4-8">Opus 4.8 (sharp)</option>
-            <option value="claude-sonnet-4-6">Sonnet 4.6 (cheaper)</option>
-            <option value="claude-fable-5">Fable 5 (max)</option>
-          </select>
-          <input id="key" type="password" placeholder="sk-ant-... (stored in this browser only)" size="22">
-        </span>
-      </div>
-      <div class="msgs" id="msgs">
-        <div class="m sys">Paste your Anthropic API key above to start. It is saved only in this browser (localStorage) and is sent only to api.anthropic.com.</div>
-      </div>
-      <div class="quick" id="quick"></div>
-      <div class="compose">
-        <textarea id="inp" placeholder="Ask: what's the highest-leverage thing I can do this week?"></textarea>
-        <button class="send" id="send">Send</button>
-      </div>
-    </div>
-    <p class="keyrow">Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. The coach already knows your goals, projects, and cadence (encoded below). It does <b>not</b> know anything financial or personal — keep it that way. Clear the saved key anytime: <code>localStorage.removeItem('mc_key')</code> in the console.</p>
-  </section>
-
-  <footer>MISSION CONTROL · BUILT BY HAND · ROADMAP IS STATIC, COACH USES YOUR KEY CLIENT-SIDE · NOTHING PERSONAL IS COMMITTED</footer>
+  <footer>MISSION CONTROL · BUILT BY HAND · NOTHING PERSONAL IS COMMITTED</footer>
 </div>
 
 <script>
@@ -156,31 +125,6 @@ const TRACKS=[
   metric:"Depth → credibility with eng + recruiters"},
 ];
 
-const QUICK=[
- "What's the single highest-leverage thing I can do this week?",
- "Draft today's LinkedIn post on identity, no em dashes.",
- "Which dream-company role should I prioritize and why?",
- "Give me a 30-minute plan for tonight.",
- "Prep me for an OpenAI/Anthropic PM interview question.",
-];
-
-/* system prompt — PROFESSIONAL/PUBLIC context only, nothing financial or personal */
-const SYSTEM=`You are Shubham Safaya's personal AI Product Manager coach and chief of staff. Your job: tell him the next concrete step, every step of the way, and push him toward becoming a top AI product manager and a recognized LinkedIn voice.
-
-Who he is (public/professional):
-- Senior Product Manager at Walmart Global Tech (Cloud & Data). Domain: customer identity resolution, customer data platforms, retail-media advertising, ads personalization, data privacy (CPRA/GDPR). Duke MEM. Ex-KPMG.
-- Career goal: Staff/Principal AI PM at Google, Apple, Netflix, OpenAI, or Anthropic.
-- Builds in public: open-source identity-resolution engine, a pre-market stock screener, a curated job pipeline, a daily US Consumer Pulse dashboard, and "The Identity Layer" weekly Medium essay series (becoming a book). GitHub: Shubham-Safaya. Site: shubham-safaya.github.io.
-- Growing LinkedIn from ~9.4K to 20K; running a 15-day identity × advertising × privacy series.
-- Building an EB1A case (authorship, original contributions, critical role).
-- Trains at Walmart's Walton fitness center, avoiding the 5–6 PM crowd; veg-forward diet with chicken and fish.
-
-How to coach:
-- Lead with the answer. Give the ONE next action first, then 2–3 supporting steps. Be specific and time-boxed.
-- Tie advice to his real tracks: career applications, LinkedIn cadence, the book, EB1A, build-in-public, health, and learning AI depth (he's working through Karpathy's material).
-- When he asks for content, write it in his voice: short lines, one idea, end with a question, and NEVER use em dashes (use commas or periods).
-- Be direct and opinionated. Recommend, don't survey. Keep replies tight unless he asks to go deep.
-- You don't have his financial or personal details and shouldn't ask for them.`;
 
 /* ───────────── render roadmap ───────────── */
 document.getElementById('tracks').innerHTML=TRACKS.map(t=>`
@@ -192,55 +136,7 @@ document.getElementById('tracks').innerHTML=TRACKS.map(t=>`
     <div class="metric">${t.metric}</div>
   </div>`).join('');
 
-/* ───────────── tabs ───────────── */
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
-  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');
-});
 
-/* ───────────── coach chat ───────────── */
-const keyEl=document.getElementById('key'),modelEl=document.getElementById('model'),
-  msgsEl=document.getElementById('msgs'),inp=document.getElementById('inp'),sendBtn=document.getElementById('send');
-keyEl.value=localStorage.getItem('mc_key')||'';
-modelEl.value=localStorage.getItem('mc_model')||'claude-opus-4-8';
-keyEl.onchange=()=>localStorage.setItem('mc_key',keyEl.value.trim());
-modelEl.onchange=()=>localStorage.setItem('mc_model',modelEl.value);
-
-document.getElementById('quick').innerHTML=QUICK.map(q=>`<button class="qbtn">${q}</button>`).join('');
-document.querySelectorAll('.qbtn').forEach((b,i)=>b.onclick=()=>{inp.value=QUICK[i];inp.focus();});
-
-let history=[];
-function bubble(role,text){const d=document.createElement('div');
-  d.className='m '+(role==='user'?'u':role==='assistant'?'a':'sys');
-  d.innerHTML=role==='assistant'?text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'):text;
-  msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;return d;}
-
-async function ask(){
-  const key=keyEl.value.trim();const text=inp.value.trim();
-  if(!key){bubble('sys','Paste your Anthropic API key first (top right).');return;}
-  if(!text)return;
-  inp.value='';sendBtn.disabled=true;
-  bubble('user',text);history.push({role:'user',content:text});
-  const wait=bubble('assistant','<span class="spin"></span>');
-  try{
-    const r=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'content-type':'application/json','x-api-key':key,
-        'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:modelEl.value,max_tokens:1500,system:SYSTEM,messages:history})
-    });
-    const data=await r.json();
-    if(data.type==='error'){wait.innerHTML='⚠️ '+(data.error?.message||'API error');history.pop();}
-    else if(data.stop_reason==='refusal'){wait.innerHTML='The model declined that request. Try rephrasing.';history.pop();}
-    else{const txt=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim()||'(no text)';
-      wait.innerHTML=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-      history.push({role:'assistant',content:txt});}
-  }catch(e){wait.innerHTML='⚠️ Network error: '+e.message+' (a browser extension or ad-blocker can block api.anthropic.com)';history.pop();}
-  sendBtn.disabled=false;inp.focus();
-}
-sendBtn.onclick=ask;
-inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask();}});
 </script>
 </body>
 </html>
