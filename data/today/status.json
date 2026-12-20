@@ -1,12 +1,8 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "bank_left": 20,
-  "streak": 5,
-  "light_mode": false,
+  "streak": 6,
+  "light_mode": true,
   "post": null,
-  "tasks": [
-    "Job: 30 fresh matches \u2014 top: Roku \u00b7 Senior Product Manager, Advertising \u2013 Exchange Optimization \u2192 apply tonight. Full list: https://shubham-safaya.github.io/job-search-dashboard/",
-    "EB1A: Find one conference CFP in identity/adtech/data (MAU, Programmatic IO, PyData) and draft a 3-line abstract",
-    "Build: Trim one stale item from mission-control dashboard"
-  ]
+  "tasks": []
 }
