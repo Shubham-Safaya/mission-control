@@ -1,8 +1,12 @@
 {
-  "date": "2026-12-31",
-  "bank_left": 15,
-  "streak": 17,
-  "light_mode": true,
-  "post": null,
-  "tasks": []
+  "date": "2027-01-01",
+  "bank_left": 14,
+  "streak": 18,
+  "light_mode": false,
+  "post": "Day 106",
+  "tasks": [
+    "Job: 30 fresh matches \u2014 top: Roku \u00b7 Senior Product Manager, Advertising \u2013 Exchange Optimization \u2192 apply tonight. Full list: https://shubham-safaya.github.io/job-search-dashboard/",
+    "EB1A: Check PyPI downloads milestone for identity-resolution-engine; screenshot + log if a round number passed",
+    "Build: Reply to one EvenOut/Checkpoint user piece of feedback (or share one link)"
+  ]
 }
